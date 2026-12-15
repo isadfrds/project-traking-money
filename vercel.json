@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "Frontend",
+  "regions": ["sin1"],
   "functions": {
     "api/**/*.js": {
       "includeFiles": "Backend/**"

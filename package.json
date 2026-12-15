@@ -11,8 +11,10 @@
     "db:init": "node Backend/scripts/init-db.js",
     "check": "node --check Backend/src/app.js && node --check Backend/src/db.js && node --check Backend/src/auth.js && node --check Backend/src/http.js && node --check Backend/src/validation.js && node --check Backend/src/routes/accounts.js && node --check Backend/src/routes/finance.js",
     "check:ids": "node scripts/check-ids.js",
+    "db:info": "node scripts/db-info.js",
     "test:api": "node scripts/test-api.js",
-    "test:avatar": "node scripts/test-avatar.js"
+    "test:avatar": "node scripts/test-avatar.js",
+    "test:load": "node scripts/load-test.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

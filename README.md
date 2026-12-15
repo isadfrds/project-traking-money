@@ -147,6 +147,46 @@ Semua endpoint memakai prefix `/api` dan cookie sesi 30 hari.
 Aturan saldo tetap sama seperti versi sebelumnya: saldo = pemasukan - pengeluaran
 (termasuk setoran/tarikan target), dan saldo tidak boleh minus.
 
+## Melihat isi database
+
+Database Finora adalah **Neon PostgreSQL** (region Singapura), database `neondb`.
+
+1. **Neon Console** — buka <https://console.neon.tech>, pilih project yang terhubung
+   ke Vercel, lalu:
+   - tab **Tables** untuk melihat/mengubah baris tanpa SQL, atau
+   - tab **SQL Editor** untuk query bebas, misalnya
+     `SELECT id, name, email FROM users ORDER BY id;`.
+2. **Dashboard Vercel** — project → **Storage** / **Integrations** untuk membuka
+   Neon yang sama (login lewat akun Vercel).
+3. **Aplikasi desktop** — DBeaver, pgAdmin, atau TablePlus. Connection string-nya
+   ada di `Backend/.env` (`DATABASE_URL`). Jangan bagikan nilai itu.
+4. **Ringkasan cepat dari terminal** — `npm run db:info` menampilkan jumlah baris
+   tiap tabel dan ukuran database.
+
+Tabel yang dipakai Finora: `users`, `sessions`, `transactions`, `goals`, `budgets`
+(schema `public`). Tabel lama Django (`auth_*`, `django_*`, `finance_*`) masih ada
+di database yang sama, tidak dipakai Finora, dan boleh dihapus.
+
+## Kapasitas & batas paket gratis
+
+- **Frontend** dilayani CDN Vercel, jadi tidak menjadi bottleneck.
+- **API** berjalan sebagai Vercel Functions di region `sin1` (Singapura, dekat
+  database dan pengguna Indonesia). Paket Hobby: 1 juta invokasi/bulan,
+  4 jam *active CPU*, 100 GB transfer.
+- **Database Neon Free**: 100 CU-hours/bulan per project, 1 GB storage, 5 GB
+  egress. Saat idle 5 menit, compute tidur dan query pertama terasa
+  ~300–800 ms; setelah itu normal.
+- **Hasil uji beban** (60 request `GET /transactions/`, 20 bersamaan):
+  0 gagal, p50 ±205 ms, p95 ±903 ms. Sebelum function dipindah ke `sin1`
+  angkanya p50 ±2,1 detik karena function di AS sedangkan database di Singapura.
+- **Perkiraan**: nyaman untuk puluhan hingga ±100 pengguna aktif bersamaan dan
+  ratusan pengguna harian dengan pola pemakaian wajar. Jika batas gratis
+  terlampaui, Neon menangguhkan compute sampai awal bulan berikutnya (data tidak
+  hilang) — naik ke paket Launch atau kurangi jam aktif untuk mengatasinya.
+- **Storage 1 GB**: teks transaksi sangat kecil, tetapi foto profil disimpan di
+  database (hingga ~300 KB per akun), jadi 1 GB kira-kira cukup untuk beberapa
+  ribu akun dengan foto.
+
 ## Keamanan
 
 - Password di-hash dengan bcrypt.
