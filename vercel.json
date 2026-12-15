@@ -14,7 +14,7 @@
     },
     {
       "source": "/",
-      "destination": "/login.html"
+      "destination": "/landing.html"
     }
   ]
 }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Finora — design system
+   Finera — design system
    Satu stylesheet untuk dashboard, halaman login, dan halaman daftar.
    ========================================================================== */
 
@@ -671,6 +671,7 @@ section[id] {
 .brand-copy {
     display: flex;
     flex-direction: column;
+    gap: 4px;
     line-height: 1.15;
 }
 
@@ -2509,6 +2510,7 @@ section[id] {
     display: none;
     flex-direction: column;
     justify-content: space-between;
+    gap: clamp(26px, 4vw, 46px);
     padding: clamp(28px, 4vw, 46px);
     color: #fff;
     background:

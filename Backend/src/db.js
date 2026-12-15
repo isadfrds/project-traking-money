@@ -41,7 +41,7 @@ function configFromUrl(value) {
 
     if (parsed.protocol !== "postgres:" && parsed.protocol !== "postgresql:") {
         throw new Error(
-            "DATABASE_URL harus memakai skema postgresql://. Backend Finora memakai PostgreSQL."
+            "DATABASE_URL harus memakai skema postgresql://. Backend Finera memakai PostgreSQL."
         );
     }
 

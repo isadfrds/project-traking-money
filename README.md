@@ -1,13 +1,13 @@
-# Finora
+# Finera
 
-Finora adalah aplikasi pencatatan keuangan pribadi: catat pemasukan dan pengeluaran,
+Finera adalah aplikasi pencatatan keuangan pribadi: catat pemasukan dan pengeluaran,
 atur anggaran, kejar target tabungan, dan lihat analisis pengeluaran. Frontend statis
 (HTML + CSS + JavaScript) dan API Node.js yang **dijalankan sebagai serverless function
 di Vercel**, dengan database **PostgreSQL** (mis. Neon).
 
-Nama **Finora** dipilih dari gabungan *finance* dan *aurora*: terasa finansial,
-tenang, dan modern. Tagline-nya **"Uang rapi, hidup tenang."** Logo dan favicon ada di
-`Frontend/assets/` (`logo-mark.svg`, `favicon.svg`).
+Nama **Finera** dipilih dari gabungan *finance* dan *era*: "era baru keuangan",
+terasa finansial, tenang, dan modern. Tagline-nya **"Uang rapi, hidup tenang."** Logo
+dan favicon ada di `Frontend/assets/` (`logo-mark.svg`, `favicon.svg`).
 
 ## Fitur
 
@@ -64,14 +64,14 @@ masalah CORS, cookie third-party, atau rewrite ke domain lain.
 
 ## 1. Siapkan database PostgreSQL
 
-Finora memakai **PostgreSQL**. Pilihan gratis yang cocok untuk Vercel: **Neon**
+Finera memakai **PostgreSQL**. Pilihan gratis yang cocok untuk Vercel: **Neon**
 (<https://neon.tech>) — bisa juga lewat Vercel Marketplace → Neon.
 
 1. Buat project di Neon (atau pakai database Neon yang sudah ada).
 2. Salin **connection string** (pilih *pooled connection*), contoh:
 
    ```
-   postgresql://USER:PASSWORD@ep-xxxx-pooler.ap-southeast-1.aws.neon.tech/finora?sslmode=require
+   postgresql://USER:PASSWORD@ep-xxxx-pooler.ap-southeast-1.aws.neon.tech/finera?sslmode=require
    ```
 
 3. Simpan sebagai `DATABASE_URL`. Tabel (`users`, `sessions`, `goals`,
@@ -104,7 +104,7 @@ Cek API: <http://127.0.0.1:8000/api/health/>.
 
    | Nama | Nilai |
    | --- | --- |
-   | `DATABASE_URL` | `postgresql://USER:PASSWORD@HOST/finora?sslmode=require` |
+   | `DATABASE_URL` | `postgresql://USER:PASSWORD@HOST/finera?sslmode=require` |
    | `DB_SSL` | opsional; `true` kalau URL tidak memuat `sslmode=require` |
    | `CORS_ALLOWED_ORIGINS` | `https://domain-frontend-kamu.vercel.app` (opsional; tidak perlu kalau satu domain) |
    | `SESSION_DAYS` | `30` (opsional) |
@@ -113,7 +113,7 @@ Cek API: <http://127.0.0.1:8000/api/health/>.
 6. Cek `https://domain-kamu.vercel.app/api/health/`. Hasil yang benar:
 
    ```json
-   {"status":"ok","service":"Finora API","database":"ok"}
+   {"status":"ok","service":"Finera API","database":"ok"}
    ```
 
 Kalau hasilnya `503` dengan `"database":"error"`, berarti `DATABASE_URL`/`DB_SSL`
@@ -149,7 +149,7 @@ Aturan saldo tetap sama seperti versi sebelumnya: saldo = pemasukan - pengeluara
 
 ## Melihat isi database
 
-Database Finora adalah **Neon PostgreSQL** (region Singapura), database `neondb`.
+Database Finera adalah **Neon PostgreSQL** (region Singapura), database `neondb`.
 
 1. **Neon Console** — buka <https://console.neon.tech>, pilih project yang terhubung
    ke Vercel, lalu:
@@ -163,9 +163,9 @@ Database Finora adalah **Neon PostgreSQL** (region Singapura), database `neondb`
 4. **Ringkasan cepat dari terminal** — `npm run db:info` menampilkan jumlah baris
    tiap tabel dan ukuran database.
 
-Tabel yang dipakai Finora: `users`, `sessions`, `transactions`, `goals`, `budgets`
+Tabel yang dipakai Finera: `users`, `sessions`, `transactions`, `goals`, `budgets`
 (schema `public`). Tabel lama Django (`auth_*`, `django_*`, `finance_*`) masih ada
-di database yang sama, tidak dipakai Finora, dan boleh dihapus.
+di database yang sama, tidak dipakai Finera, dan boleh dihapus.
 
 ## Kapasitas & batas paket gratis
 
@@ -180,9 +180,14 @@ di database yang sama, tidak dipakai Finora, dan boleh dihapus.
   0 gagal, p50 ±205 ms, p95 ±903 ms. Sebelum function dipindah ke `sin1`
   angkanya p50 ±2,1 detik karena function di AS sedangkan database di Singapura.
 - **Perkiraan**: nyaman untuk puluhan hingga ±100 pengguna aktif bersamaan dan
-  ratusan pengguna harian dengan pola pemakaian wajar. Jika batas gratis
-  terlampaui, Neon menangguhkan compute sampai awal bulan berikutnya (data tidak
-  hilang) — naik ke paket Launch atau kurangi jam aktif untuk mengatasinya.
+  ratusan pengguna harian dengan pola pemakaian wajar. Semua yang dipakai di sini
+  tetap di paket gratis; kalau kuota bulanan hampir habis, Neon menangguhkan
+  compute sampai awal bulan berikutnya (data tidak hilang) dan aplikasi pulih
+  sendiri tanpa biaya tambahan.
+- **Cara tetap gratis saat ramai**: perbesar jeda tidur database tidak perlu,
+  cukup (1) kompres foto profil lebih kecil (mis. 200 KB), (2) kurangi jumlah
+  query per halaman, dan (3) pakai index database supaya query cepat selesai
+  sehingga CU-hours lebih hemat.
 - **Storage 1 GB**: teks transaksi sangat kecil, tetapi foto profil disimpan di
   database (hingga ~300 KB per akun), jadi 1 GB kira-kira cukup untuk beberapa
   ribu akun dengan foto.

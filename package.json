@@ -1,8 +1,8 @@
 {
-  "name": "finora",
+  "name": "finera",
   "version": "2.0.0",
   "private": true,
-  "description": "Finora - frontend statis + API Node.js yang bisa dideploy di Vercel",
+  "description": "Finera - frontend statis + API Node.js yang bisa dideploy di Vercel",
   "engines": {
     "node": ">=20"
   },

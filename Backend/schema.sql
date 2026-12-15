@@ -1,4 +1,4 @@
--- Skema PostgreSQL untuk Finora.
+-- Skema PostgreSQL untuk Finera.
 -- File ini dijalankan otomatis oleh API (CREATE TABLE IF NOT EXISTS),
 -- jadi deploy baru tidak perlu menjalankan migrasi manual.
 

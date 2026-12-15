@@ -86,7 +86,7 @@ async function health(req, res) {
 
         return res.json({
             status: "ok",
-            service: "Finora API",
+            service: "Finera API",
             database: "ok"
         });
     } catch (error) {
@@ -97,7 +97,7 @@ async function health(req, res) {
 
         return res.status(503).json({
             status: "error",
-            service: "Finora API",
+            service: "Finera API",
             database: "error",
             message:
                 "Database belum terhubung. Periksa environment variable DATABASE_URL di Vercel.",

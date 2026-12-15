@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# API dan halaman aplikasi yang butuh login tidak perlu diindeks.
+Disallow: /api/
+Disallow: /index.html
+
+Sitemap: https://project-traking-money-frontend.vercel.app/sitemap.xml

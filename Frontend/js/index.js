@@ -1458,7 +1458,7 @@ function exportPdf() {
         const expense = sumAmount(regular.filter((item) => item.type === "expense"));
 
         pdf.setFontSize(18);
-        pdf.text("Laporan Keuangan Finora", 14, 20);
+        pdf.text("Laporan Keuangan Finera", 14, 20);
 
         pdf.setFontSize(10);
         pdf.text(`Tanggal ekspor: ${getToday()}`, 14, 29);
@@ -1504,7 +1504,7 @@ function exportPdf() {
             y += 7;
         });
 
-        pdf.save(`laporan-finora-${getToday()}.pdf`);
+        pdf.save(`laporan-finera-${getToday()}.pdf`);
     } catch (error) {
         console.error("Gagal membuat PDF:", error);
         toast("Gagal membuat PDF: " + error.message, "error");
@@ -1545,7 +1545,7 @@ function exportCsv() {
     const link = document.createElement("a");
 
     link.href = url;
-    link.download = `transaksi-finora-${getToday()}.csv`;
+    link.download = `transaksi-finera-${getToday()}.csv`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -1622,7 +1622,7 @@ function showView(name, options = {}) {
     if (target === "dashboard") pageTitle.replaceChildren(...homeTitleNodes);
     else pageTitle.textContent = meta.title;
 
-    document.title = `${meta.title} | Finora`;
+    document.title = `${meta.title} | Finera`;
 
     if (updateHash && location.hash !== `#${target}`) {
         history.pushState(null, "", `#${target}`);

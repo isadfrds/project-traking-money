@@ -67,7 +67,7 @@ const PNG =
     const email = `avatar-test-${Date.now()}@example.com`;
 
     const health = await request("/health/");
-    assert(health.status === 200 && health.data.service === "Finora API", "health Finora API");
+    assert(health.status === 200 && health.data.service === "Finera API", "health Finera API");
 
     await request("/csrf/");
     console.log("cookie csrf:", cookies.csrftoken);

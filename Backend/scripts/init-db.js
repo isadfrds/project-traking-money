@@ -9,7 +9,7 @@ const { ensureSchema, getPool, closePool } = require("../src/db");
 async function main() {
     await ensureSchema();
     await getPool().query("SELECT 1");
-    console.log("Database siap: semua tabel Finora sudah dibuat/diperiksa.");
+    console.log("Database siap: semua tabel Finera sudah dibuat/diperiksa.");
 }
 
 main()
