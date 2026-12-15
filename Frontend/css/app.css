@@ -1374,6 +1374,7 @@ section[id] {
     display: grid;
     gap: 16px;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    margin-top: 16px;
 }
 
 .dash-card,
@@ -1732,8 +1733,14 @@ section[id] {
     color: var(--ink-2);
 }
 
+.tx-form .form-grid + .form-grid {
+    margin-top: 16px;
+}
+
 .tx-form .form-actions {
     margin-top: 16px;
+    flex-direction: column;
+    align-items: stretch;
 }
 
 .tx-toolbar {

@@ -410,7 +410,9 @@
                             <label for="transactionCategory" class="field-label">Kategori</label>
                             <select id="transactionCategory" class="select" required></select>
                         </div>
+                    </div>
 
+                    <div class="form-grid cols-2 tx-form-row">
                         <div class="field">
                             <label for="transactionAmount" class="field-label">Nominal (Rp)</label>
                             <input id="transactionAmount" class="input" type="number" inputmode="numeric" min="1" step="1" placeholder="Contoh: 25000" required>
@@ -421,11 +423,11 @@
                             <label for="transactionDate" class="field-label">Tanggal</label>
                             <input id="transactionDate" class="input" type="date" required>
                         </div>
+                    </div>
 
-                        <div class="field field-actions">
-                            <button id="saveTransactionButton" type="submit" class="btn btn-primary">Simpan transaksi</button>
-                            <button id="cancelEditButton" type="button" class="btn btn-secondary hidden">Batal</button>
-                        </div>
+                    <div class="form-actions">
+                        <button id="saveTransactionButton" type="submit" class="btn btn-primary btn-block">Simpan transaksi</button>
+                        <button id="cancelEditButton" type="button" class="btn btn-secondary btn-block hidden">Batal</button>
                     </div>
 
                     <div id="transactionMessage" class="message stack hidden" role="status" aria-live="polite"></div>
