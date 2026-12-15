@@ -11,6 +11,10 @@
     {
       "source": "/api/(.*)",
       "destination": "/api/[...path]"
+    },
+    {
+      "source": "/",
+      "destination": "/login.html"
     }
   ]
 }

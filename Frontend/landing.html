@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#eef2fb">
+
+    <title>Finera — Aplikasi Catat Keuangan Pribadi Gratis</title>
+    <meta name="description" content="Finera membantu kamu mencatat pemasukan dan pengeluaran, menyusun anggaran bulanan, dan mewujudkan target tabungan. Gratis, sederhana, dan nyaman dipakai di HP maupun laptop.">
+    <link rel="canonical" href="https://project-traking-money-frontend.vercel.app/landing.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Finera">
+    <meta property="og:title" content="Finera — Aplikasi Catat Keuangan Pribadi Gratis">
+    <meta property="og:description" content="Catat pemasukan, pantau pengeluaran, atur anggaran, dan kejar target tabungan dalam satu tempat.">
+    <meta property="og:url" content="https://project-traking-money-frontend.vercel.app/landing.html">
+    <meta property="og:image" content="https://project-traking-money-frontend.vercel.app/assets/apple-touch-icon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Finera — Aplikasi Catat Keuangan Pribadi Gratis">
+    <meta name="twitter:description" content="Catat pemasukan, pantau pengeluaran, atur anggaran, dan kejar target tabungan dalam satu tempat.">
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/landing.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Finera",
+          "url": "https://project-traking-money-frontend.vercel.app/",
+          "inLanguage": "id-ID"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Finera",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "url": "https://project-traking-money-frontend.vercel.app/",
+          "description": "Aplikasi pencatatan keuangan pribadi untuk mencatat pemasukan dan pengeluaran, mengatur anggaran, dan mengelola target tabungan.",
+          "inLanguage": "id-ID",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "IDR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Apakah Finera gratis?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya. Finera bisa dipakai gratis untuk mencatat pemasukan, pengeluaran, anggaran, dan target tabungan."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apakah data keuangan saya aman?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Data disimpan di akunmu sendiri, password di-hash, dan sesi login memakai cookie HttpOnly. Foto profil disimpan di database, bukan di file server."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Bisa dipakai di HP?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Bisa. Tampilan Finera menyesuaikan layar HP, tablet, dan laptop, jadi kamu bisa mencatat transaksi langsung dari browser."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apakah perlu install aplikasi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tidak perlu. Finera berjalan di browser. Kamu cukup membuka situsnya, daftar, lalu mulai mencatat."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="landing">
+    <header class="landing-header">
+        <div class="landing-bar">
+            <a href="landing.html" class="brand">
+                <img class="brand-logo" src="assets/logo-mark.svg" alt="" width="44" height="44">
+                <span class="brand-copy">
+                    <span class="brand-name">Fin<span>era</span></span>
+                    <span class="brand-sub">Keuangan pribadi</span>
+                </span>
+            </a>
+
+            <nav class="landing-nav" aria-label="Navigasi beranda">
+                <a href="#fitur">Fitur</a>
+                <a href="#cara-kerja">Cara kerja</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+
+            <div class="landing-actions">
+                <a href="login.html" class="btn btn-secondary btn-sm">Masuk</a>
+                <a href="regist.html" class="btn btn-primary btn-sm">Daftar gratis</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="home-hero">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="hero-eyebrow"><span class="pulse-dot"></span> Gratis, tanpa kartu kredit</p>
+                    <h1>Catat keuangan harian <em>tanpa ribet.</em></h1>
+                    <p class="hero-sub">
+                        Finera membantumu mencatat pemasukan dan pengeluaran, menyusun anggaran
+                        bulanan, dan mewujudkan target tabungan dalam satu tempat yang rapi.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="regist.html" class="btn btn-primary">Mulai catat sekarang</a>
+                        <a href="login.html" class="btn btn-secondary">Sudah punya akun</a>
+                    </div>
+
+                    <ul class="hero-points">
+                        <li>Saldo dihitung otomatis</li>
+                        <li>Bisa dipakai di HP dan laptop</li>
+                        <li>Data keuanganmu tetap milikmu</li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="mock-card">
+                        <p class="mock-label">Total saldo</p>
+                        <p class="mock-balance">Rp2.450.000</p>
+                        <p class="mock-note">Saldo yang bisa kamu pakai sekarang</p>
+
+                        <div class="mock-stats">
+                            <div>
+                                <span>Pemasukan</span>
+                                <strong class="is-up">+Rp3.200.000</strong>
+                            </div>
+                            <div>
+                                <span>Pengeluaran</span>
+                                <strong class="is-down">-Rp750.000</strong>
+                            </div>
+                        </div>
+
+                        <div class="mock-budget">
+                            <div class="mock-budget-head">
+                                <span>Anggaran bulan ini</span>
+                                <strong>64%</strong>
+                            </div>
+                            <div class="mock-bar"><span style="width: 64%"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fitur" class="section">
+            <div class="section-head">
+                <p class="section-kicker">Fitur</p>
+                <h2>Semua yang kamu butuhkan untuk mencatat uang</h2>
+                <p class="section-sub">Tanpa menu berbelit. Fokus ke kebiasaan kecil yang membuat keuangan lebih tenang.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature">
+                    <span class="feature-icon">01</span>
+                    <h3>Catat transaksi cepat</h3>
+                    <p>Simpan pemasukan dan pengeluaran dalam hitungan detik, lengkap dengan kategori dan tanggal.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature-icon">02</span>
+                    <h3>Anggaran bulanan</h3>
+                    <p>Tentukan batas pengeluaran per periode dan lihat sisa anggaran secara langsung.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature-icon">03</span>
+                    <h3>Target tabungan</h3>
+                    <p>Buat target, setor bertahap, dan pantau kemajuannya sampai tercapai.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature-icon">04</span>
+                    <h3>Analisis pengeluaran</h3>
+                    <p>Grafik per kategori dan tren bulanan membantu melihat ke mana uangmu pergi.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="cara-kerja" class="section section-soft">
+            <div class="section-head">
+                <p class="section-kicker">Cara kerja</p>
+                <h2>Mulai dalam tiga langkah</h2>
+            </div>
+
+            <ol class="steps">
+                <li>
+                    <span class="step-num">1</span>
+                    <h3>Buat akun</h3>
+                    <p>Cukup nama, email, dan password. Tidak perlu kartu kredit.</p>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <h3>Catat transaksi</h3>
+                    <p>Masukkan pemasukan dan pengeluaran harian, lalu atur anggaranmu.</p>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <h3>Pantau hasilnya</h3>
+                    <p>Lihat saldo, sisa anggaran, dan perkembangan target tabungan.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="section-head">
+                <p class="section-kicker">FAQ</p>
+                <h2>Pertanyaan yang sering ditanyakan</h2>
+            </div>
+
+            <div class="faq">
+                <details>
+                    <summary>Apakah Finera gratis?</summary>
+                    <p>Ya. Kamu bisa mencatat pemasukan, pengeluaran, anggaran, dan target tabungan tanpa biaya.</p>
+                </details>
+                <details>
+                    <summary>Apakah data keuangan saya aman?</summary>
+                    <p>Password disimpan dalam bentuk hash, sesi login memakai cookie HttpOnly, dan data hanya bisa dibuka oleh akunmu sendiri.</p>
+                </details>
+                <details>
+                    <summary>Bisa dipakai di HP?</summary>
+                    <p>Bisa. Tampilan menyesuaikan layar HP, tablet, dan laptop, jadi kamu bisa mencatat langsung dari browser.</p>
+                </details>
+                <details>
+                    <summary>Apakah perlu install aplikasi?</summary>
+                    <p>Tidak. Finera berjalan di browser. Buka situsnya, daftar, lalu mulai mencatat.</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <div>
+                <h2>Uang rapi, hidup tenang.</h2>
+                <p>Mulai catat keuanganmu hari ini — gratis dan tanpa ribet.</p>
+            </div>
+            <a href="regist.html" class="btn btn-primary">Buat akun gratis</a>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <div class="footer-inner">
+            <a href="landing.html" class="brand">
+                <img class="brand-logo" src="assets/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-copy">
+                    <span class="brand-name">Fin<span>era</span></span>
+                    <span class="brand-sub">Keuangan pribadi</span>
+                </span>
+            </a>
+            <p class="footer-note">© 2026 Finera — Uang rapi, hidup tenang.</p>
+            <div class="footer-links">
+                <a href="login.html">Masuk</a>
+                <a href="regist.html">Daftar</a>
+                <a href="#faq">FAQ</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

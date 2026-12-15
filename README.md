@@ -88,7 +88,7 @@ npm run dev         # API di http://127.0.0.1:8000
 ```
 
 Buka frontend lewat Live Server di `http://127.0.0.1:5500` atau `5501`,
-lalu buka `index.html` (beranda) atau `login.html`. Jangan buka lewat `file://`.
+lalu buka `login.html`. Jangan buka lewat `file://`.
 
 Cek API: <http://127.0.0.1:8000/api/health/>.
 
@@ -120,22 +120,18 @@ Kalau hasilnya `503` dengan `"database":"error"`, berarti `DATABASE_URL`/`DB_SSL
 salah, database belum dibuat, atau IP Vercel diblokir oleh penyedia database.
 Pesan detail hanya muncul saat development; cek **Vercel → Logs** untuk error asli.
 
-## Halaman & SEO
+## Halaman
 
 | Alamat | Isi |
 | --- | --- |
-| `/` (`index.html`) | Landing page publik, bisa diindeks Google |
-| `/app.html` | Dashboard aplikasi (butuh login, `noindex`) |
-| `/login.html`, `/regist.html` | Masuk & daftar akun |
-| `/robots.txt`, `/sitemap.xml` | Aturan crawler & peta situs |
+| `/` | diarahkan ke `login.html` (sama seperti sebelumnya) |
+| `/index.html` | dashboard aplikasi (butuh login) |
+| `/login.html`, `/regist.html` | masuk & daftar akun |
+| `/landing.html` | halaman perkenalan opsional, tidak dipakai sebagai beranda |
 
-Landing page sudah memuat `<title>`, meta description, canonical, Open Graph,
-JSON-LD (`SoftwareApplication` + `FAQPage`), serta tautan ke halaman daftar.
-Setelah deploy, daftarkan alamatnya di **Google Search Console** (gratis):
-tambahkan property `https://project-traking-money-frontend.vercel.app/`, pilih
-verifikasi lewat **HTML tag** (tempel tag-nya di `<head>` `Frontend/index.html`),
-lalu **Sitemaps → submit** `sitemap.xml` dan minta indexing URL utama.
-Pengindeksan butuh beberapa hari sampai beberapa minggu.
+`landing.html` disimpan untuk keperluan SEO kalau nanti ingin beranda publik;
+membuatnya jadi beranda mengubah tampilan pertama yang dilihat pengunjung,
+jadi keputusannya diserahkan ke pemilik aplikasi.
 
 ## API
 
