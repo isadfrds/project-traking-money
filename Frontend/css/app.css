@@ -2702,6 +2702,20 @@ section[id] {
     margin-bottom: 26px;
 }
 
+.auth-mobile-brand {
+    /* Di layar kecil logo tampil di panel putih, bukan di panel gelap,
+       jadi warisan warna putih dari .auth-brand harus ditimpa. */
+    color: var(--ink);
+}
+
+.auth-mobile-brand .brand-name span {
+    color: var(--brand-2);
+}
+
+.auth-mobile-brand .brand-sub {
+    color: var(--faint);
+}
+
 .auth-mobile-brand .brand-mark {
     width: 38px;
     height: 38px;
