@@ -1,7 +1,7 @@
-// Lokal (Live Server): API Django di port 8000 pada host yang sama dengan halaman ini
+// Lokal (Live Server): API Node.js di port 8000 pada host yang sama dengan halaman ini
 // (host harus sama, mis. 127.0.0.1 dengan 127.0.0.1, supaya cookie login terkirim).
-// Online (Vercel): API di alamat yang sama (/api). Vercel meneruskan /api/* ke backend
-// lewat rewrites di vercel.json, jadi cookie login & CSRF tetap satu domain.
+// Online (Vercel): API dan frontend berada di project Vercel yang sama, jadi /api/*
+// dilayani langsung oleh serverless function. Cookie login & CSRF tetap first-party.
 const IS_LOCAL = ["127.0.0.1", "localhost"].includes(window.location.hostname);
 const API_BASE = IS_LOCAL
     ? `http://${window.location.hostname}:8000/api`
@@ -77,7 +77,16 @@ async function apiRequest(path, options = {}) {
         timeout
     );
 
-    const data = await response.json().catch(() => ({}));
+    // Kalau backend belum terhubung, Vercel bisa mengembalikan HTML 404.
+    // Jangan sampai pesannya jadi "Request gagal" tanpa petunjuk.
+    const body = await response.text();
+    let data = {};
+
+    try {
+        data = body ? JSON.parse(body) : {};
+    } catch (error) {
+        data = {};
+    }
 
     if (!response.ok) {
         // Sesi habis di tengah pemakaian -> halaman bisa bereaksi (lihat index.js)
@@ -87,10 +96,14 @@ async function apiRequest(path, options = {}) {
             window.onSessionExpired();
         }
 
+        const fallback = response.status === 404
+            ? "API tidak ditemukan (404). Pastikan backend sudah dideploy di project Vercel yang sama."
+            : `Request gagal dengan status ${response.status}.`;
+
         throw new ApiError(
             data.message ||
             data.error ||
-            `Request gagal dengan status ${response.status}.`,
+            fallback,
             response.status
         );
     }

@@ -19,36 +19,27 @@ function toast(message, type = "success") {
     let host = document.getElementById("toastHost");
 
     if (!host) {
-        host = makeEl(
-            "div",
-            "fixed z-[100] left-4 right-4 top-4 sm:left-auto sm:right-6 sm:top-6 sm:w-96 flex flex-col gap-2 pointer-events-none"
-        );
+        host = makeEl("div", "toast-host");
         host.id = "toastHost";
         host.setAttribute("aria-live", "polite");
         document.body.appendChild(host);
     }
 
-    const colors = {
-        success: "bg-emerald-600 text-white",
-        error: "bg-rose-600 text-white",
-        info: "bg-slate-800 text-white"
-    };
-
     const item = makeEl(
         "div",
-        `pointer-events-auto rounded-xl px-4 py-3 text-sm font-medium shadow-lg transition duration-300 opacity-0 -translate-y-2 ${colors[type] || colors.info}`,
+        `toast is-${["success", "error", "info"].includes(type) ? type : "info"}`,
         message
     );
     item.setAttribute("role", type === "error" ? "alert" : "status");
     host.appendChild(item);
 
     requestAnimationFrame(() => {
-        item.classList.remove("opacity-0", "-translate-y-2");
+        item.classList.add("show");
     });
 
     const remove = () => {
-        item.classList.add("opacity-0");
-        setTimeout(() => item.remove(), 300);
+        item.classList.remove("show");
+        setTimeout(() => item.remove(), 260);
     };
 
     item.addEventListener("click", remove);
@@ -58,17 +49,11 @@ function toast(message, type = "success") {
 // Dasar dialog: kembalikan { overlay, box, close }.
 function openDialog(titleText, onClose) {
     const previousFocus = document.activeElement;
-    const overlay = makeEl(
-        "div",
-        "fixed inset-0 z-[95] flex items-end sm:items-center justify-center bg-slate-900/50 p-0 sm:p-4"
-    );
-    const box = makeEl(
-        "div",
-        "w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
-    );
+    const overlay = makeEl("div", "dialog-overlay");
+    const box = makeEl("div", "dialog-card");
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
-    box.appendChild(makeEl("h3", "text-lg font-bold text-slate-900 mb-2", titleText));
+    box.appendChild(makeEl("h3", "dialog-title", titleText));
     overlay.appendChild(box);
     document.body.appendChild(overlay);
 
@@ -92,17 +77,13 @@ function openDialog(titleText, onClose) {
 }
 
 function dialogButtons(cancelText, confirmText, danger) {
-    const row = makeEl("div", "flex gap-3 mt-6");
-    const cancel = makeEl(
-        "button",
-        "flex-1 rounded-xl border border-slate-200 py-3 font-semibold text-slate-600 hover:bg-slate-50",
-        cancelText
-    );
+    const row = makeEl("div", "dialog-actions");
+    const cancel = makeEl("button", "btn btn-secondary", cancelText);
     cancel.type = "button";
 
     const confirm = makeEl(
         "button",
-        `flex-1 rounded-xl py-3 font-semibold text-white ${danger ? "bg-rose-600 hover:bg-rose-700" : "bg-emerald-600 hover:bg-emerald-700"}`,
+        `btn ${danger ? "btn-danger" : "btn-primary"}`,
         confirmText
     );
     confirm.type = "button";
@@ -114,7 +95,7 @@ function dialogButtons(cancelText, confirmText, danger) {
 function confirmDialog({ title, message, confirmText = "Ya", cancelText = "Batal", danger = false }) {
     return new Promise((resolve) => {
         const dialog = openDialog(title, (result) => resolve(result === true));
-        dialog.box.appendChild(makeEl("p", "text-sm leading-6 text-slate-500", message));
+        dialog.box.appendChild(makeEl("p", "dialog-text", message));
 
         const buttons = dialogButtons(cancelText, confirmText, danger);
         buttons.cancel.addEventListener("click", () => dialog.close(false));
@@ -132,21 +113,18 @@ function askAmount({ title, message, max, confirmText = "Simpan" }) {
         );
 
         if (message) {
-            dialog.box.appendChild(makeEl("p", "text-sm leading-6 text-slate-500 mb-4", message));
+            dialog.box.appendChild(makeEl("p", "dialog-text", message));
         }
 
-        const input = makeEl(
-            "input",
-            "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
-        );
+        const input = makeEl("input", "dialog-input");
         input.type = "number";
         input.min = "1";
         input.step = "1";
         input.inputMode = "numeric";
         input.placeholder = "Nominal (Rp)";
 
-        const preview = makeEl("p", "text-xs text-slate-400 mt-2 min-h-[1rem]");
-        const err = makeEl("p", "text-sm text-rose-600 mt-2 hidden");
+        const preview = makeEl("p", "dialog-preview");
+        const err = makeEl("p", "dialog-error hidden");
 
         input.addEventListener("input", () => {
             preview.textContent = Number(input.value) > 0 ? formatRupiah(input.value) : "";

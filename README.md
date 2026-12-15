@@ -1,50 +1,159 @@
-# MoneyTrack
+# Finora
 
-Frontend: HTML + Tailwind + JS (Vercel). Backend: Django (Render/Railway). Database: PostgreSQL di Neon.
+Finora adalah aplikasi pencatatan keuangan pribadi: catat pemasukan dan pengeluaran,
+atur anggaran, kejar target tabungan, dan lihat analisis pengeluaran. Frontend statis
+(HTML + CSS + JavaScript) dan API Node.js yang **dijalankan sebagai serverless function
+di Vercel**, dengan database **PostgreSQL** (mis. Neon).
+
+Nama **Finora** dipilih dari gabungan *finance* dan *aurora*: terasa finansial,
+tenang, dan modern. Tagline-nya **"Uang rapi, hidup tenang."** Logo dan favicon ada di
+`Frontend/assets/` (`logo-mark.svg`, `favicon.svg`).
 
 ## Fitur
-- Catat pemasukan & pengeluaran, filter, pencarian, pagination (10 per halaman)
-- **Saldo tidak bisa minus**: pengeluaran, edit, hapus, setor target, dan pemulihan data semuanya dicek di backend (dan dicek cepat di browser)
-- **Login bertahan 30 hari**: kalau sudah login, halaman login/daftar langsung masuk ke dashboard
-- Setelah daftar, user diarahkan ke halaman login (tidak otomatis masuk)
-- Anggaran mingguan / dua mingguan / bulanan
-- **Target tabungan**: setor, tarik, hapus (dana kembali ke saldo)
-- Grafik kategori pengeluaran + **tren 6 bulan**
-- Ekspor **PDF** dan **CSV**
-- **Ubah password**
-- Tampilan responsif: menu bawah + kartu transaksi di HP, sidebar + tabel di desktop
 
-## Aturan saldo
-Saldo = total pemasukan - total pengeluaran (setoran ke target dihitung sebagai pengeluaran,
-tarikan dari target sebagai pemasukan). Setoran/tarikan target tidak dihitung di total
-"Pemasukan/Pengeluaran" dan grafik, tapi tetap memengaruhi saldo.
+- **Navigasi per halaman**: Dashboard, Anggaran, Target, Transaksi, dan Analisis masing-masing
+  punya halaman sendiri (hash `#dashboard`, `#budget`, `#goals`, `#transactions`,
+  `#analytics`), bukan satu halaman panjang yang di-scroll.
+- **Dashboard ringkas**: saldo, pemasukan, pengeluaran, dana di target, ringkasan anggaran,
+  target terdekat, dan 4 transaksi terbaru. Kartu bisa diklik untuk pindah halaman.
+- **Grafik interaktif**: klik bagian donat untuk melihat transaksi per kategori, atau batang
+  tren untuk melihat rincian per bulan.
+- **Anggaran & target tabungan** dengan setor/tarik dana.
+- **Filter transaksi** (pencarian, jenis, periode, rentang tanggal) + ekspor PDF/CSV.
+- **Foto profil**: unggah dari menu akun (dikompres otomatis) atau hapus kembali.
+- **Responsif**: sidebar di desktop, bottom navigation + tombol tambah cepat di HP/tablet.
 
-## Menjalankan lokal
-1. `cd Backend`, salin `.env.example` jadi `.env`, isi `SECRET_KEY` (dan `DATABASE_URL` Neon bila mau; kosongkan untuk SQLite lokal).
-2. `pip install -r requirements.txt`
-3. `python manage.py migrate` lalu `python manage.py runserver` (port 8000)
-4. Buka `Frontend/login.html` dengan Live Server (port 5500). Buka lewat `127.0.0.1` atau `localhost`, jangan dicampur.
+```
+.
+├── api/[...path].js        # entry point serverless Vercel (/api/*)
+├── Backend/
+│   ├── src/                # kode API (Express)
+│   ├── schema.sql          # skema PostgreSQL (dibuat otomatis saat request pertama)
+│   ├── scripts/init-db.js  # buat tabel manual
+│   └── server.js           # server lokal (port 8000)
+├── Frontend/               # file statis yang dilayani Vercel
+├── package.json
+└── vercel.json
+```
 
-Menjalankan tes backend: `python manage.py test` (24 tes: aturan saldo, target tabungan, reset/pulihkan, login/daftar, CSRF).
+## Kenapa bukan PHP?
 
-## Deploy backend (Render)
-- Root Directory: `Backend`
-- Build Command: `bash build.sh` (otomatis menjalankan migrasi, termasuk tabel target tabungan yang baru)
-- Start Command: `gunicorn config.wsgi:application`
-- Environment variables:
-  - `SECRET_KEY` = string acak panjang
-  - `DEBUG` = `False` (wajib untuk production; jangan tampilkan halaman debug Django)
-  - `DATABASE_URL` = connection string Neon (ada `sslmode=require`)
-  - `ALLOWED_HOSTS` = hostname backend tanpa skema, mis. `moneytrack-api.onrender.com`
-  - `CSRF_TRUSTED_ORIGINS` = origin frontend, mis. `https://project-traking-money-frontend.vercel.app` (tanpa slash akhir)
-  - `CORS_ALLOWED_ORIGINS` = origin frontend yang sama (tanpa slash akhir; dipakai jika frontend mengakses backend langsung)
-- Cek: buka `https://domain-backend/api/health/`, harus muncul `{"status": "ok", ...}`.
+**Vercel tidak menyediakan runtime PHP.** Vercel hanya mendukung Node.js, Python, Go,
+dan Ruby untuk serverless function. Supaya backend tetap bisa dideploy di Vercel
+(satu project dengan frontend), backend ditulis ulang memakai **Node.js + Express +
+PostgreSQL** (driver `pg`). Frontend tidak perlu diubah alur API-nya: tetap memanggil `/api/...`.
 
-## Deploy frontend (Vercel)
-- Root Directory: `Frontend`
-- Rewrite API di `Frontend/vercel.json` meneruskan `/api/*` ke `https://project-traking-money-t7rp.vercel.app/api/*`.
-- Push ke GitHub, Vercel deploy otomatis.
+Kalau suatu saat tetap ingin PHP, backend harus pindah ke shared hosting/cPanel,
+bukan Vercel. Struktur API di folder `Backend/` bisa dijadikan acuan porting.
+
+## Yang diperbaiki
+
+Versi sebelumnya memakai Django (Python) dan rewrite Vercel yang tidak jalan:
+
+- `https://project-traking-money-frontend.vercel.app/api/health/` menghasilkan **404**
+  dari Vercel, sedangkan backend Django-nya hidup di domain lain. Artinya request
+  frontend ke `/api/*` tidak pernah sampai ke backend.
+- `Frontend/vercel.json` mengarahkan `/api/*` ke URL deployment backend secara manual.
+  Kalau URL berubah atau rewrite tidak terpasang, seluruh aplikasi gagal memuat data.
+- Backend Django di Vercel memakai filesystem sementara. Kalau `DATABASE_URL` tidak
+  diisi, SQLite-nya hilang setiap deploy/instance sehingga data tidak pernah muncul.
+
+Sekarang frontend dan API berada di **satu project Vercel**. Request `/api/*`
+langsung ditangani serverless function di project yang sama, jadi tidak ada
+masalah CORS, cookie third-party, atau rewrite ke domain lain.
+
+## 1. Siapkan database PostgreSQL
+
+Finora memakai **PostgreSQL**. Pilihan gratis yang cocok untuk Vercel: **Neon**
+(<https://neon.tech>) — bisa juga lewat Vercel Marketplace → Neon.
+
+1. Buat project di Neon (atau pakai database Neon yang sudah ada).
+2. Salin **connection string** (pilih *pooled connection*), contoh:
+
+   ```
+   postgresql://USER:PASSWORD@ep-xxxx-pooler.ap-southeast-1.aws.neon.tech/finora?sslmode=require
+   ```
+
+3. Simpan sebagai `DATABASE_URL`. Tabel (`users`, `sessions`, `goals`,
+   `transactions`, `budgets`) dibuat otomatis saat request pertama.
+
+## 2. Jalankan lokal (opsional)
+
+```bash
+npm install
+copy Backend\.env.example Backend\.env
+# edit Backend/.env, isi DATABASE_URL
+npm run db:init     # membuat tabel
+npm run dev         # API di http://127.0.0.1:8000
+```
+
+Buka frontend lewat Live Server di `http://127.0.0.1:5500` atau `5501`,
+lalu buka `login.html`. Jangan buka lewat `file://`.
+
+Cek API: <http://127.0.0.1:8000/api/health/>.
+
+## 3. Deploy ke Vercel
+
+1. Push repo ini ke GitHub.
+2. Di Vercel, buka project frontend yang sudah ada → **Settings → General →
+   Root Directory**.
+3. Ubah Root Directory menjadi **root repo** (kosongkan / `.`), **bukan** `Frontend`.
+   Ini wajib: kalau Root Directory tetap `Frontend`, folder `api/` tidak ikut terdeploy
+   dan `/api/*` akan 404 lagi.
+4. Tambahkan Environment Variables (Production + Preview):
+
+   | Nama | Nilai |
+   | --- | --- |
+   | `DATABASE_URL` | `postgresql://USER:PASSWORD@HOST/finora?sslmode=require` |
+   | `DB_SSL` | opsional; `true` kalau URL tidak memuat `sslmode=require` |
+   | `CORS_ALLOWED_ORIGINS` | `https://domain-frontend-kamu.vercel.app` (opsional; tidak perlu kalau satu domain) |
+   | `SESSION_DAYS` | `30` (opsional) |
+
+5. Deploy ulang (Redeploy). Tabel dibuat otomatis saat request pertama.
+6. Cek `https://domain-kamu.vercel.app/api/health/`. Hasil yang benar:
+
+   ```json
+   {"status":"ok","service":"Finora API","database":"ok"}
+   ```
+
+Kalau hasilnya `503` dengan `"database":"error"`, berarti `DATABASE_URL`/`DB_SSL`
+salah, database belum dibuat, atau IP Vercel diblokir oleh penyedia database.
+Pesan detail hanya muncul saat development; cek **Vercel → Logs** untuk error asli.
+
+## API
+
+Semua endpoint memakai prefix `/api` dan cookie sesi 30 hari.
+
+| Method | Endpoint | Keterangan |
+| --- | --- | --- |
+| GET | `/api/health/` | status API + database |
+| GET | `/api/csrf/` | set cookie CSRF |
+| POST | `/api/register/` | daftar (tidak otomatis login) |
+| POST | `/api/login/` | login |
+| POST | `/api/logout/` | logout |
+| GET | `/api/me/` | user yang sedang login |
+| POST/DELETE | `/api/profile/avatar/` | unggah / hapus foto profil |
+| POST | `/api/change-password/` | ubah password |
+| GET/POST | `/api/transactions/` | daftar / tambah transaksi |
+| PUT/DELETE | `/api/transactions/<id>/` | edit / hapus transaksi |
+| GET/PUT/DELETE | `/api/budget/` | anggaran |
+| GET/POST | `/api/goals/` | target tabungan |
+| DELETE | `/api/goals/<id>/` | hapus target |
+| POST | `/api/goals/<id>/deposit/` | setor ke target |
+| POST | `/api/goals/<id>/withdraw/` | tarik dari target |
+| POST | `/api/reset/` | hapus semua data user |
+| POST | `/api/restore/` | pulihkan data (undo reset) |
+
+Aturan saldo tetap sama seperti versi sebelumnya: saldo = pemasukan - pengeluaran
+(termasuk setoran/tarikan target), dan saldo tidak boleh minus.
 
 ## Keamanan
-- Jangan commit file `.env` (sudah ada di `.gitignore`).
-- Kalau password database pernah terkirim/terbagikan, reset di dashboard Neon lalu perbarui `DATABASE_URL`.
+
+- Password di-hash dengan bcrypt.
+- Sesi disimpan di tabel `sessions` (token di-hash SHA-256, cookie `HttpOnly`).
+- CSRF memakai double-submit cookie (`csrftoken` + header `X-CSRFToken`).
+- Foto profil dikompres di browser menjadi maksimal 320×320 px (~300 KB), lalu disimpan
+  sebagai data URL di kolom `users.avatar`. Tidak ada file yang ditulis ke filesystem
+  serverless, jadi foto tetap ada setelah redeploy.
+- Jangan commit `Backend/.env`. File itu sudah masuk `.gitignore`.
+- Ganti password database kalau pernah terkirim/terbagi.

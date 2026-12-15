@@ -10,19 +10,8 @@ const registerButton = document.getElementById("registerButton");
 function showRegisterMessage(message, type = "error") {
     registerMessage.textContent = message;
 
-    registerMessage.classList.remove(
-        "hidden",
-        "bg-red-50",
-        "text-red-700",
-        "bg-emerald-50",
-        "text-emerald-700"
-    );
-
-    if (type === "success") {
-        registerMessage.classList.add("bg-emerald-50", "text-emerald-700");
-    } else {
-        registerMessage.classList.add("bg-red-50", "text-red-700");
-    }
+    registerMessage.classList.remove("hidden", "is-error", "is-success");
+    registerMessage.classList.add(type === "success" ? "is-success" : "is-error");
 }
 
 registerForm.addEventListener("submit", async function (event) {

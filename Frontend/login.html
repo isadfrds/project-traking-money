@@ -1,171 +1,149 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0f172a">
-    <style>html.checking body { visibility: hidden; }</style>
+    <meta name="theme-color" content="#eef2fb">
+    <meta name="description" content="Masuk ke Finora untuk memantau keuanganmu.">
+    <title>Login | Finora</title>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+
     <script>
         // Sembunyikan form sampai pengecekan sesi selesai (anti kedip). Fail-safe 8 detik.
         document.documentElement.classList.add("checking");
         setTimeout(function () { document.documentElement.classList.remove("checking"); }, 8000);
     </script>
-    <title>Login | MoneyTrack</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-        }
-
-        .login-background {
-            background:
-                radial-gradient(circle at top left, #dbeafe, transparent 38%),
-                linear-gradient(135deg, #f8fafc, #eef2ff);
-        }
-
-        .login-card {
-            box-shadow: 0 24px 70px rgba(15, 23, 42, 0.09);
-        }
-    </style>
 </head>
-<body class="login-background min-h-screen flex items-center justify-center p-5">
-    <main class="w-full max-w-5xl grid md:grid-cols-2 bg-white rounded-3xl overflow-hidden login-card">
-        <section class="hidden md:flex flex-col justify-between bg-slate-950 text-white p-12">
-            <a href="login.html" class="text-2xl font-bold tracking-tight">
-                Money<span class="text-emerald-400">Track.</span>
+<body class="auth-body">
+    <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19 6v6c0 4-3 7.2-7 9-4-1.8-7-5-7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 8a3 3 0 0 1 3-3h10a2 2 0 0 1 2 2v2"/><path d="M4 8v9a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-3"/><path d="M20 9v6h-4a3 3 0 0 1 0-6z"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+    </svg>
+
+    <main class="auth-shell">
+        <aside class="auth-aside" aria-hidden="true">
+            <a href="login.html" class="auth-brand">
+                <img class="brand-logo" src="assets/logo-mark.svg" alt="" width="44" height="44">
+                <span class="brand-copy">
+                    <span class="brand-name">Fin<span>ora</span></span>
+                    <span class="brand-sub">Keuangan pribadi</span>
+                </span>
             </a>
 
-            <div>
-                <div class="mb-6 inline-flex items-center rounded-full border border-slate-700 px-4 py-2 text-sm text-slate-300">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2"></span>
-                    Kelola keuangan lebih baik
-                </div>
-
-                <h1 class="text-4xl font-bold leading-tight mb-5">
-                    Uangmu, kendalimu.
-                </h1>
-
-                <p class="text-slate-400 leading-7">
-                    Catat pemasukan, pantau pengeluaran, dan atur anggaran
-                    dalam satu tempat agar keputusan finansialmu lebih terarah.
+            <div class="auth-pitch">
+                <span class="auth-tag">Kelola keuangan lebih baik</span>
+                <h1 class="auth-title">Uangmu, <em>kendalimu.</em></h1>
+                <p class="auth-copy">
+                    Catat pemasukan, pantau pengeluaran, dan atur anggaran dalam satu tempat
+                    agar keputusan finansialmu lebih terarah.
                 </p>
 
-                <div class="grid grid-cols-2 gap-4 mt-10">
-                    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5">
-                        <p class="text-sm text-slate-400 mb-2">Pemasukan</p>
-                        <p class="text-xl font-bold text-emerald-400">Terpantau</p>
+                <div class="auth-points">
+                    <div class="auth-point">
+                        <span class="auth-point-icon"><svg class="icon icon-sm"><use href="#i-swap"></use></svg></span>
+                        Catat pemasukan dan pengeluaran harian
                     </div>
-
-                    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-5">
-                        <p class="text-sm text-slate-400 mb-2">Pengeluaran</p>
-                        <p class="text-xl font-bold">Terkontrol</p>
+                    <div class="auth-point">
+                        <span class="auth-point-icon"><svg class="icon icon-sm"><use href="#i-wallet"></use></svg></span>
+                        Pantau anggaran dan arus kas per periode
+                    </div>
+                    <div class="auth-point">
+                        <span class="auth-point-icon"><svg class="icon icon-sm"><use href="#i-target"></use></svg></span>
+                        Wujudkan target tabungan secara bertahap
                     </div>
                 </div>
+
+                <div class="auth-mini">
+                    <div>
+                        <p class="auth-mini-label">Kebiasaan finansial</p>
+                        <p class="auth-mini-value">Lebih terarah</p>
+                    </div>
+                    <div class="auth-mini-bars">
+                        <span style="height: 34%"></span>
+                        <span style="height: 58%"></span>
+                        <span style="height: 44%"></span>
+                        <span style="height: 76%"></span>
+                        <span style="height: 100%"></span>
+                    </div>
+                </div>
             </div>
 
-            <p class="text-sm text-slate-500">
-                © 2026 MoneyTrack. Kelola uang dengan bijak.
-            </p>
-        </section>
+            <p class="auth-foot">© 2026 Finora — Uang rapi, hidup tenang.</p>
+        </aside>
 
-        <section class="p-7 sm:p-10 md:p-12">
-            <div class="md:hidden mb-10">
-                <a href="login.html" class="text-2xl font-bold text-slate-900">
-                    Money<span class="text-emerald-600">Track.</span>
-                </a>
+        <section class="auth-main">
+            <a href="login.html" class="auth-brand auth-mobile-brand">
+                <img class="brand-logo" src="assets/logo-mark.svg" alt="" width="44" height="44">
+                <span class="brand-copy">
+                    <span class="brand-name">Fin<span>ora</span></span>
+                    <span class="brand-sub">Keuangan pribadi</span>
+                </span>
+            </a>
+
+            <div class="auth-head">
+                <p class="auth-kicker">Selamat datang kembali</p>
+                <h2 class="auth-heading">Masuk ke akunmu</h2>
+                <p class="auth-sub">Masukkan email dan password untuk melanjutkan.</p>
             </div>
 
-            <div class="mb-8">
-                <p class="text-sm font-semibold text-emerald-600 mb-3">
-                    SELAMAT DATANG KEMBALI
-                </p>
-
-                <h2 class="text-3xl font-bold text-slate-900 mb-3">
-                    Masuk ke akunmu
-                </h2>
-
-                <p class="text-slate-500 leading-6">
-                    Masukkan email dan password untuk melanjutkan.
-                </p>
-            </div>
-
-            <form id="loginForm" class="space-y-5">
-                <div>
-                    <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">
-                        Email
-                    </label>
-
+            <form id="loginForm" class="auth-form">
+                <div class="field">
+                    <label for="email" class="field-label">Email</label>
                     <input
                         type="email"
                         id="email"
                         name="email"
+                        class="input"
                         placeholder="nama@email.com"
                         autocomplete="email"
                         required
-                        class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
                     >
                 </div>
 
-                <div>
-                    <label for="password" class="block text-sm font-semibold text-slate-700 mb-2">
-                        Password
-                    </label>
-
-                    <div class="relative">
+                <div class="field">
+                    <label for="password" class="field-label">Password</label>
+                    <div class="input-wrap">
                         <input
                             type="password"
                             id="password"
                             name="password"
+                            class="input"
                             placeholder="Masukkan password"
                             autocomplete="current-password"
                             required
-                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 pr-24 outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100"
                         >
-
-                        <button
-                            type="button"
-                            id="togglePassword"
-                            class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-slate-500 hover:text-emerald-600"
-                        >
-                            Lihat
-                        </button>
+                        <button type="button" id="togglePassword" class="toggle-vis">Lihat</button>
                     </div>
                 </div>
 
-                <div id="loginMessage" role="status" aria-live="polite" class="hidden rounded-xl p-3 text-sm"></div>
+                <div id="loginMessage" class="message auth-message hidden" role="status" aria-live="polite"></div>
 
-                <button
-                    type="submit"
-                    id="loginButton"
-                    class="w-full rounded-xl bg-emerald-600 py-3.5 font-semibold text-white transition hover:bg-emerald-700 focus:ring-4 focus:ring-emerald-100 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                    Masuk ke MoneyTrack
+                <button type="submit" id="loginButton" class="btn btn-primary auth-submit">
+                    Masuk ke Finora
                 </button>
             </form>
 
-            <div class="flex items-center gap-4 my-7">
-                <div class="h-px flex-1 bg-slate-200"></div>
-                <span class="text-sm text-slate-400">Pengguna baru?</span>
-                <div class="h-px flex-1 bg-slate-200"></div>
-            </div>
+            <div class="auth-divider">Pengguna baru?</div>
 
-            <a
-                href="regist.html"
-                class="block w-full rounded-xl border border-slate-200 py-3.5 text-center font-semibold text-slate-700 transition hover:bg-slate-50"
-            >
-                Buat akun baru
-            </a>
+            <a href="regist.html" class="btn btn-secondary btn-block">Buat akun baru</a>
 
-            <p class="text-xs text-slate-400 text-center leading-5 mt-8">
-                Jangan bagikan password akunmu kepada siapa pun.
+            <p class="auth-note">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"></use></svg>
+                <span>Jangan bagikan password akunmu kepada siapa pun. Finora tidak pernah meminta password lewat pesan.</span>
             </p>
         </section>
     </main>
+
     <script src="js/api.js"></script>
     <script src="js/login.js"></script>
 </body>

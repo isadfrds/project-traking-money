@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "Frontend",
+  "functions": {
+    "api/**/*.js": {
+      "includeFiles": "Backend/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/[...path]"
+    },
+    {
+      "source": "/",
+      "destination": "/login.html"
+    }
+  ]
+}

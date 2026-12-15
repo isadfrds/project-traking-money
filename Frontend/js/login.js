@@ -17,19 +17,8 @@ togglePassword.addEventListener("click", function () {
 function showLoginMessage(message, type = "error") {
     loginMessage.textContent = message;
 
-    loginMessage.classList.remove(
-        "hidden",
-        "bg-red-50",
-        "text-red-700",
-        "bg-emerald-50",
-        "text-emerald-700"
-    );
-
-    if (type === "success") {
-        loginMessage.classList.add("bg-emerald-50", "text-emerald-700");
-    } else {
-        loginMessage.classList.add("bg-red-50", "text-red-700");
-    }
+    loginMessage.classList.remove("hidden", "is-error", "is-success");
+    loginMessage.classList.add(type === "success" ? "is-success" : "is-error");
 }
 
 // Pesan dari halaman lain (setelah daftar, atau sesi berakhir)

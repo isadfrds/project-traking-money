@@ -8,3 +8,8 @@ db.sqlite3
 **/staticfiles/
 .pytest_cache/
 venv/
+node_modules/
+.vercel/
+npm-debug.log*
+.vercel
+.env*
