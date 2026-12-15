@@ -3,10 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#f4f6fb">
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="description" content="Finera — catat pemasukan, pengeluaran, anggaran, dan target tabungan dalam satu tempat.">
-    <title>Dashboard | Finera</title>
+    <meta name="theme-color" content="#eef2fb">
+
+    <title>Finera — Aplikasi Catat Keuangan Pribadi Gratis</title>
+    <meta name="description" content="Finera membantu kamu mencatat pemasukan dan pengeluaran, menyusun anggaran bulanan, dan mewujudkan target tabungan. Gratis, sederhana, dan nyaman dipakai di HP maupun laptop.">
+    <link rel="canonical" href="https://project-traking-money-frontend.vercel.app/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Finera">
+    <meta property="og:title" content="Finera — Aplikasi Catat Keuangan Pribadi Gratis">
+    <meta property="og:description" content="Catat pemasukan, pantau pengeluaran, atur anggaran, dan kejar target tabungan dalam satu tempat.">
+    <meta property="og:url" content="https://project-traking-money-frontend.vercel.app/">
+    <meta property="og:image" content="https://project-traking-money-frontend.vercel.app/assets/apple-touch-icon.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Finera — Aplikasi Catat Keuangan Pribadi Gratis">
+    <meta name="twitter:description" content="Catat pemasukan, pantau pengeluaran, atur anggaran, dan kejar target tabungan dalam satu tempat.">
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -15,56 +26,77 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/landing.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-    <script>
-        // Sembunyikan dashboard sampai sesi login terverifikasi (anti kedip). Fail-safe 10 detik.
-        document.documentElement.classList.add("checking");
-        setTimeout(function () { document.documentElement.classList.remove("checking"); }, 10000);
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Finera",
+          "url": "https://project-traking-money-frontend.vercel.app/",
+          "inLanguage": "id-ID"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Finera",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Web",
+          "url": "https://project-traking-money-frontend.vercel.app/",
+          "description": "Aplikasi pencatatan keuangan pribadi untuk mencatat pemasukan dan pengeluaran, mengatur anggaran, dan mengelola target tabungan.",
+          "inLanguage": "id-ID",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "IDR"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Apakah Finera gratis?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ya. Finera bisa dipakai gratis untuk mencatat pemasukan, pengeluaran, anggaran, dan target tabungan."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apakah data keuangan saya aman?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Data disimpan di akunmu sendiri, password di-hash, dan sesi login memakai cookie HttpOnly. Foto profil disimpan di database, bukan di file server."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Bisa dipakai di HP?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Bisa. Tampilan Finera menyesuaikan layar HP, tablet, dan laptop, jadi kamu bisa mencatat transaksi langsung dari browser."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Apakah perlu install aplikasi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Tidak perlu. Finera berjalan di browser. Kamu cukup membuka situsnya, daftar, lalu mulai mencatat."
+              }
+            }
+          ]
+        }
+      ]
+    }
     </script>
 </head>
-<body>
-    <!-- Ikon -->
-    <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
-        <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></symbol>
-        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 8a3 3 0 0 1 3-3h10a2 2 0 0 1 2 2v2"/><path d="M4 8v9a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-3"/><path d="M20 9v6h-4a3 3 0 0 1 0-6z"/></symbol>
-        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
-        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6.5 16V9"/><path d="M12 16V4.5"/><path d="M17.5 16v-4"/></symbol>
-        <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/></symbol>
-        <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h4"/><path d="M10 13h5M10 17h5"/></symbol>
-        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></symbol>
-        <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></symbol>
-        <symbol id="i-savings" viewBox="0 0 24 24"><path d="M4.5 12.5c0-3.6 3.2-6.5 7.5-6.5s7.5 2.9 7.5 6.5V16a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/><path d="M19.5 11H21v3.5h-1.5"/><path d="M8 18v2.5M16 18v2.5"/><path d="M9.5 11.5h.01"/></symbol>
-        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H11l-1 7.5 7.5-10.5H12z"/></symbol>
-        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V8a3.5 3.5 0 0 1 7 0v2"/><path d="M12 14v2"/></symbol>
-        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 8 4 4-4 4"/><path d="M19 12H9"/></symbol>
-        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="m6.5 7 .9 13h9.2l.9-13"/><path d="M10 11v5.5M14 11v5.5"/></symbol>
-        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 21 20H3z"/><path d="M12 9v5"/><path d="M12 17.2h.01"/></symbol>
-        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5 5-5.5"/></symbol>
-        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19 6v6c0 4-3 7.2-7 9-4-1.8-7-5-7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
-        <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/></symbol>
-        <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5h3.2l1.5-2.2h7.6l1.5 2.2h3.2v10H3.5z"/><circle cx="12" cy="13.2" r="3.1"/></symbol>
-        <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
-        <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
-    </svg>
-
-    <!-- Layar error koneksi -->
-    <div id="connError" class="error-screen hidden">
-        <div class="error-card">
-            <span class="error-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-alert"></use></svg></span>
-            <p class="error-title">Tidak bisa terhubung ke server</p>
-            <p id="connErrorText" class="error-text">Periksa koneksi internet kamu, lalu coba lagi.</p>
-            <button id="retryButton" type="button" class="btn btn-primary btn-block">Coba lagi</button>
-        </div>
-    </div>
-
-    <div class="app-main">
-        <!-- Sidebar (laptop/desktop) -->
-        <aside class="sidebar" aria-label="Navigasi utama">
-            <a href="index.html" class="brand">
+<body class="landing">
+    <header class="landing-header">
+        <div class="landing-bar">
+            <a href="index.html" class="brand" aria-label="Finera, beranda">
                 <img class="brand-logo" src="assets/logo-mark.svg" alt="" width="44" height="44">
                 <span class="brand-copy">
                     <span class="brand-name">Fin<span>era</span></span>
@@ -72,591 +104,178 @@
                 </span>
             </a>
 
-            <div class="nav-group">
-                <p class="nav-label">Menu utama</p>
-                <nav>
-                    <a href="#dashboard" data-nav="dashboard" class="nav-link active">
-                        <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg></span>
-                        Dashboard
-                    </a>
-                    <a href="#budget" data-nav="budget" class="nav-link">
-                        <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg></span>
-                        Anggaran
-                    </a>
-                    <a href="#goals" data-nav="goals" class="nav-link">
-                        <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
-                        Target tabungan
-                    </a>
-                    <a href="#transactions" data-nav="transactions" class="nav-link">
-                        <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-swap"></use></svg></span>
-                        Transaksi
-                    </a>
-                    <a href="#analytics" data-nav="analytics" class="nav-link">
-                        <span class="nav-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
-                        Analisis keuangan
-                    </a>
-                </nav>
+            <nav class="landing-nav" aria-label="Navigasi beranda">
+                <a href="#fitur">Fitur</a>
+                <a href="#cara-kerja">Cara kerja</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+
+            <div class="landing-actions">
+                <a href="login.html" class="btn btn-secondary btn-sm">Masuk</a>
+                <a href="regist.html" class="btn btn-primary btn-sm">Daftar gratis</a>
             </div>
-
-            <div class="sidebar-tip">
-                <span class="tip-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-bolt"></use></svg></span>
-                <p class="tip-title">Kelola uang dengan bijak</p>
-                <p class="tip-text">Catat setiap transaksi untuk memahami kebiasaan keuanganmu.</p>
-            </div>
-
-            <div class="sidebar-foot">
-                <div class="sidebar-user">
-                    <span class="avatar-sm" id="sidebarAvatar">--</span>
-                    <span class="sidebar-user-copy">
-                        <span id="sidebarUserName">Pengguna</span>
-                        <span id="sidebarUserEmail"></span>
-                    </span>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Topbar -->
-        <header class="topbar">
-            <div class="topbar-left">
-                <a href="index.html" class="brand brand-compact">
-                    <img class="brand-logo" src="assets/logo-mark.svg" alt="" width="44" height="44">
-                    <span class="brand-copy">
-                        <span class="brand-name">Fin<span>era</span></span>
-                    </span>
-                </a>
-
-                <div class="page-heading">
-                    <p class="eyebrow">
-                        <span id="pageSectionName">Dashboard</span>
-                        <span class="dot"></span>
-                        <span id="currentDate" class="date-inline">-</span>
-                    </p>
-                    <h1 class="page-title" id="pageTitle">Halo, <span id="greetingName">Pengguna</span></h1>
-                    <p class="page-sub" id="pageSub">Ini ringkasan keuanganmu hari ini.</p>
-                </div>
-            </div>
-
-            <div class="topbar-actions">
-                <button id="downloadPdfButton" type="button" class="btn btn-secondary btn-sm hide-sm">
-                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"></use></svg>
-                    PDF
-                </button>
-                <button id="downloadCsvButton" type="button" class="btn btn-secondary btn-sm hide-sm">
-                    <svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg>
-                    CSV
-                </button>
-
-                <div class="avatar-wrap">
-                    <button id="avatarButton" type="button" class="avatar-button" aria-haspopup="true" aria-expanded="false" aria-label="Menu akun">--</button>
-
-                    <div id="avatarMenu" class="menu-pop hidden">
-                        <div class="menu-head">
-                            <div class="menu-user">
-                                <span class="avatar-sm" id="menuAvatar">--</span>
-                                <div class="menu-user-copy">
-                                    <p id="menuUserName" class="menu-name">Pengguna</p>
-                                    <p id="menuUserEmail" class="menu-email"></p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <button id="menuPdf" type="button" class="menu-item only-sm">
-                            <span class="menu-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"></use></svg></span>
-                            Ekspor PDF
-                        </button>
-                        <button id="menuCsv" type="button" class="menu-item only-sm">
-                            <span class="menu-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
-                            Ekspor CSV
-                        </button>
-                        <div class="menu-sep"></div>
-                        <button id="changeAvatarButton" type="button" class="menu-item">
-                            <span class="menu-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-camera"></use></svg></span>
-                            Ganti foto profil
-                        </button>
-                        <button id="removeAvatarButton" type="button" class="menu-item is-danger hidden">
-                            <span class="menu-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"></use></svg></span>
-                            Hapus foto profil
-                        </button>
-                        <div class="menu-sep"></div>
-                        <button id="changePasswordButton" type="button" class="menu-item">
-                            <span class="menu-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-lock"></use></svg></span>
-                            Ubah password
-                        </button>
-                        <button id="resetAllButton" type="button" class="menu-item is-danger">
-                            <span class="menu-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"></use></svg></span>
-                            Reset semua data
-                        </button>
-                        <div class="menu-sep"></div>
-                        <button id="logoutButton" type="button" class="menu-item is-danger">
-                            <span class="menu-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-logout"></use></svg></span>
-                            Keluar
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </header>
-
-        <main class="page">
-            <!-- Ringkasan -->
-            <section id="dashboard" aria-label="Ringkasan keuangan">
-                <div class="hero">
-                    <div class="hero-inner">
-                        <div class="hero-main">
-                            <p class="hero-label"><span class="pulse-dot"></span> Total saldo</p>
-                            <h2 id="heroBalance" class="hero-balance">Rp0</h2>
-                            <p class="hero-note">Saldo yang bisa kamu pakai sekarang</p>
-                        </div>
-
-                        <div class="hero-tiles">
-                            <div class="hero-tile">
-                                <span class="hero-tile-label">Pemasukan</span>
-                                <strong id="heroIncome" class="hero-tile-value is-up">Rp0</strong>
-                            </div>
-                            <div class="hero-tile">
-                                <span class="hero-tile-label">Pengeluaran</span>
-                                <strong id="heroExpense" class="hero-tile-value is-down">Rp0</strong>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stat-grid">
-                    <article class="stat-card is-blue is-clickable" data-goto="transactions" data-type="all" tabindex="0" role="button" aria-label="Lihat semua transaksi">
-                        <div class="stat-top">
-                            <span class="stat-label">Saldo saat ini</span>
-                            <span class="stat-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-wallet"></use></svg></span>
-                        </div>
-                        <p id="totalBalance" class="stat-value">Rp0</p>
-                        <p class="stat-note">Yang bisa kamu pakai sekarang</p>
-                    </article>
-
-                    <article class="stat-card is-green is-clickable" data-goto="transactions" data-type="income" tabindex="0" role="button" aria-label="Lihat transaksi pemasukan">
-                        <div class="stat-top">
-                            <span class="stat-label">Pemasukan</span>
-                            <span class="stat-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-down"></use></svg></span>
-                        </div>
-                        <p id="totalIncome" class="stat-value">Rp0</p>
-                        <p class="stat-note">Akumulasi uang masuk</p>
-                    </article>
-
-                    <article class="stat-card is-rose is-clickable" data-goto="transactions" data-type="expense" tabindex="0" role="button" aria-label="Lihat transaksi pengeluaran">
-                        <div class="stat-top">
-                            <span class="stat-label">Pengeluaran</span>
-                            <span class="stat-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up"></use></svg></span>
-                        </div>
-                        <p id="totalExpense" class="stat-value">Rp0</p>
-                        <p class="stat-note">Akumulasi uang keluar</p>
-                    </article>
-
-                    <article class="stat-card is-amber is-clickable" data-goto="goals" tabindex="0" role="button" aria-label="Lihat target tabungan">
-                        <div class="stat-top">
-                            <span class="stat-label">Dana di target</span>
-                            <span class="stat-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-savings"></use></svg></span>
-                        </div>
-                        <p id="totalSaved" class="stat-value">Rp0</p>
-                        <p class="stat-note">Terkumpul di target tabungan</p>
-                    </article>
-                </div>
-
-                <div class="dash-grid">
-                    <article class="dash-card" data-goto="budget" tabindex="0" role="button" aria-label="Buka halaman anggaran">
-                        <div class="dash-head">
-                            <h3 class="dash-title">Anggaran</h3>
-                            <span id="dashBudgetBadge" class="badge badge-neutral">Belum diatur</span>
-                        </div>
-                        <p id="dashBudgetValue" class="dash-value">Rp0</p>
-                        <div class="progress dash-progress">
-                            <div id="dashBudgetBar" class="progress-bar"></div>
-                        </div>
-                        <p id="dashBudgetNote" class="dash-note">Atur anggaran agar pengeluaran lebih terkendali.</p>
-                    </article>
-
-                    <article class="dash-card" data-goto="goals" tabindex="0" role="button" aria-label="Buka halaman target tabungan">
-                        <div class="dash-head">
-                            <h3 class="dash-title">Target terdekat</h3>
-                            <span id="dashGoalBadge" class="badge badge-neutral">Belum ada</span>
-                        </div>
-                        <p id="dashGoalName" class="dash-value is-name">Belum ada target</p>
-                        <div class="progress dash-progress">
-                            <div id="dashGoalBar" class="progress-bar is-warn"></div>
-                        </div>
-                        <p id="dashGoalNote" class="dash-note">Buat target tabungan pertamamu.</p>
-                    </article>
-                </div>
-
-                <article class="dash-panel">
-                    <div class="dash-head">
-                        <h3 class="dash-title">Transaksi terbaru</h3>
-                        <button id="dashSeeAll" type="button" class="link-btn">Lihat semua</button>
-                    </div>
-                    <ul id="dashRecent" class="dash-recent"></ul>
-                </article>
-            </section>
-
-            <!-- Anggaran -->
-            <section id="budget" class="panel" aria-labelledby="budgetTitle">
-                <div class="panel-head">
-                    <div class="panel-heading">
-                        <h2 id="budgetTitle" class="panel-title">Anggaran pengeluaran</h2>
-                        <p class="panel-sub">Tetapkan batas pengeluaran agar keuanganmu tetap terkontrol setiap periode.</p>
-                    </div>
-                    <span class="pill panel-badge">Kontrol keuangan</span>
-                </div>
-
-                <form id="budgetForm" class="form-grid cols-3">
-                    <div class="field">
-                        <label for="budgetPeriod" class="field-label">Periode anggaran</label>
-                        <select id="budgetPeriod" class="select" required>
-                            <option value="weekly">Mingguan</option>
-                            <option value="biweekly">Dua mingguan</option>
-                            <option value="monthly" selected>Bulanan</option>
-                        </select>
-                    </div>
-
-                    <div class="field">
-                        <label for="budgetAmount" class="field-label">Batas anggaran (Rp)</label>
-                        <input id="budgetAmount" class="input" type="number" inputmode="numeric" min="1" step="1" placeholder="Contoh: 1000000" required>
-                    </div>
-
-                    <div class="field field-actions">
-                        <button type="submit" class="btn btn-primary">Simpan anggaran</button>
-                        <button id="resetBudgetButton" type="button" class="btn btn-secondary">Reset</button>
-                    </div>
-                </form>
-
-                <div id="budgetAlert" class="message stack hidden" role="status" aria-live="polite"></div>
-
-                <div id="budgetUndo" class="undo-strip hidden">
-                    <div class="message is-warn">
-                        <span>Anggaran sudah direset.</span>
-                        <button id="undoBudgetButton" type="button" class="undo-button">Urungkan</button>
-                    </div>
-                </div>
-
-                <div class="budget-usage">
-                    <div class="row-between">
-                        <p class="mini-label">Penggunaan anggaran</p>
-                        <p id="budgetPercent" class="budget-percent">0%</p>
-                    </div>
-
-                    <div class="progress" role="progressbar" aria-label="Penggunaan anggaran" aria-valuemin="0" aria-valuemax="100">
-                        <div id="budgetBar" class="progress-bar" style="width: 0%"></div>
-                    </div>
-
-                    <div class="budget-meta">
-                        <p id="budgetDetail">Belum ada anggaran.</p>
-                        <p id="budgetRemaining">Sisa: Rp0</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Target tabungan -->
-            <section id="goals" class="panel" aria-labelledby="goalsTitle">
-                <div class="panel-head">
-                    <div class="panel-heading">
-                        <h2 id="goalsTitle" class="panel-title">Target tabungan</h2>
-                        <p class="panel-sub">Sisihkan uang untuk tujuan tertentu. Dana yang disetor keluar dari saldo dan tersimpan di target.</p>
-                    </div>
-                    <span class="pill is-neutral panel-badge">Impianmu</span>
-                </div>
-
-                <form id="goalForm" class="form-grid cols-3">
-                    <div class="field">
-                        <label for="goalName" class="field-label">Nama target</label>
-                        <input id="goalName" class="input" type="text" maxlength="100" placeholder="Contoh: Laptop baru" required>
-                    </div>
-
-                    <div class="field">
-                        <label for="goalTarget" class="field-label">Nominal target (Rp)</label>
-                        <input id="goalTarget" class="input" type="number" inputmode="numeric" min="1" step="1" placeholder="Contoh: 8000000" required>
-                    </div>
-
-                    <div class="field field-actions">
-                        <button id="goalSubmit" type="submit" class="btn btn-primary btn-block">Buat target</button>
-                    </div>
-                </form>
-
-                <div id="goalList" class="goal-list"></div>
-            </section>
-
-            <!-- Transaksi -->
-            <section id="transactions" class="panel" aria-labelledby="transactionsTitle">
-                <div class="panel-head">
-                    <div class="panel-heading">
-                        <h2 id="transactionsTitle" class="panel-title">Riwayat transaksi</h2>
-                        <p class="panel-sub">Catat dan kelola uang masuk maupun keluar. Saldo dihitung otomatis.</p>
-                    </div>
-                    <span class="pill is-neutral panel-badge">Buku kas</span>
-                </div>
-
-                <form id="transactionForm" class="tx-form">
-                    <input type="hidden" id="transactionId">
-                    <h3 id="transactionFormTitle" class="form-title">Tambah transaksi</h3>
-
-                    <div class="form-grid cols-3">
-                        <div class="field">
-                            <label for="transactionName" class="field-label">Nama transaksi</label>
-                            <input id="transactionName" class="input" type="text" maxlength="150" placeholder="Contoh: Uang makan" required>
-                        </div>
-
-                        <div class="field">
-                            <label for="transactionType" class="field-label">Jenis transaksi</label>
-                            <select id="transactionType" class="select" required>
-                                <option value="expense">Pengeluaran</option>
-                                <option value="income">Pemasukan</option>
-                            </select>
-                        </div>
-
-                        <div class="field">
-                            <label for="transactionCategory" class="field-label">Kategori</label>
-                            <select id="transactionCategory" class="select" required></select>
-                        </div>
-                    </div>
-
-                    <div class="form-grid cols-2 tx-form-row">
-                        <div class="field">
-                            <label for="transactionAmount" class="field-label">Nominal (Rp)</label>
-                            <input id="transactionAmount" class="input" type="number" inputmode="numeric" min="1" step="1" placeholder="Contoh: 25000" required>
-                            <p id="amountHint" class="hint"></p>
-                        </div>
-
-                        <div class="field">
-                            <label for="transactionDate" class="field-label">Tanggal</label>
-                            <input id="transactionDate" class="input" type="date" required>
-                        </div>
-                    </div>
-
-                    <div class="form-actions">
-                        <button id="saveTransactionButton" type="submit" class="btn btn-primary btn-block">Simpan transaksi</button>
-                        <button id="cancelEditButton" type="button" class="btn btn-secondary btn-block hidden">Batal</button>
-                    </div>
-
-                    <div id="transactionMessage" class="message stack hidden" role="status" aria-live="polite"></div>
-                </form>
-
-                <div class="tx-toolbar">
-                    <div class="field field-search">
-                        <label for="searchTransaction" class="field-label">Cari transaksi</label>
-                        <input id="searchTransaction" class="input" type="search" placeholder="Cari nama atau kategori...">
-                    </div>
-
-                    <div class="field">
-                        <label for="filterType" class="field-label">Jenis</label>
-                        <select id="filterType" class="select">
-                            <option value="all">Semua jenis</option>
-                            <option value="income">Pemasukan</option>
-                            <option value="expense">Pengeluaran</option>
-                        </select>
-                    </div>
-
-                    <div class="field">
-                        <label for="filterPeriod" class="field-label">Periode</label>
-                        <select id="filterPeriod" class="select">
-                            <option value="all">Semua waktu</option>
-                            <option value="week">Minggu ini</option>
-                            <option value="month">Bulan ini</option>
-                            <option value="custom">Rentang tanggal</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div id="customDateFilter" class="form-grid cols-2 hidden">
-                    <div class="field">
-                        <label for="filterStartDate" class="field-label">Dari tanggal</label>
-                        <input id="filterStartDate" class="input" type="date">
-                    </div>
-                    <div class="field">
-                        <label for="filterEndDate" class="field-label">Sampai tanggal</label>
-                        <input id="filterEndDate" class="input" type="date">
-                    </div>
-                </div>
-
-                <div class="tx-summary">
-                    <div class="tx-summary-item">
-                        <p class="tx-summary-label">Transaksi</p>
-                        <p id="transactionCount" class="tx-summary-value">0</p>
-                    </div>
-                    <div class="tx-summary-item is-income">
-                        <p class="tx-summary-label">Masuk</p>
-                        <p id="filteredIncome" class="tx-summary-value">Rp0</p>
-                    </div>
-                    <div class="tx-summary-item is-expense">
-                        <p class="tx-summary-label">Keluar</p>
-                        <p id="filteredExpense" class="tx-summary-value">Rp0</p>
-                    </div>
-                </div>
-
-                <div class="tx-table-wrap">
-                    <div class="table-scroll">
-                        <table class="tx-table">
-                            <thead>
-                                <tr>
-                                    <th>Nama transaksi</th>
-                                    <th>Kategori</th>
-                                    <th>Tanggal</th>
-                                    <th>Jenis</th>
-                                    <th>Nominal</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="transactionTableBody">
-                                <tr><td colspan="6" class="table-empty">Memuat data transaksi...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div id="transactionCards" class="tx-cards"></div>
-
-                <div class="pager">
-                    <div class="pager-nav">
-                        <button id="prevPageButton" type="button" class="btn btn-secondary btn-sm">
-                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
-                            Sebelumnya
-                        </button>
-                        <p id="pageInfo" class="page-info">Halaman 1 dari 1</p>
-                        <button id="nextPageButton" type="button" class="btn btn-secondary btn-sm">
-                            Berikutnya
-                            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
-                        </button>
-                    </div>
-                    <button id="resetFiltersButton" type="button" class="btn btn-soft btn-sm">Reset filter</button>
-                </div>
-            </section>
-
-            <!-- Analisis -->
-            <section id="analytics" class="analytics-grid" aria-label="Analisis keuangan">
-                <div class="panel">
-                    <div class="panel-head">
-                        <div class="panel-heading">
-                            <h2 class="panel-title">Analisis pengeluaran</h2>
-                            <p class="panel-sub">Lihat kategori yang paling banyak menguras uangmu.</p>
-                        </div>
-                        <select id="chartPeriod" class="select chart-select" aria-label="Periode grafik kategori">
-                            <option value="month">Bulan ini</option>
-                            <option value="week">Minggu ini</option>
-                            <option value="all">Semua waktu</option>
-                        </select>
-                    </div>
-
-                    <div class="chart-box">
-                        <canvas id="expenseChart"></canvas>
-                        <p id="chartEmpty" class="chart-empty hidden">Belum ada data pengeluaran untuk ditampilkan.</p>
-                    </div>
-
-                    <p class="chart-hint">
-                        <span class="chart-hint-dot"></span>
-                        Klik salah satu bagian grafik untuk melihat rincian transaksinya.
-                    </p>
-
-                    <div id="chartDetail" class="chart-detail hidden" aria-live="polite"></div>
-                </div>
-
-                <div class="panel">
-                    <div class="panel-head">
-                        <div class="panel-heading">
-                            <h2 class="panel-title">Tren 6 bulan terakhir</h2>
-                            <p class="panel-sub">Bandingkan pemasukan dan pengeluaran tiap bulan.</p>
-                        </div>
-                        <span class="pill is-neutral panel-badge">6 bulan</span>
-                    </div>
-
-                    <div class="chart-box">
-                        <canvas id="trendChart"></canvas>
-                        <p id="trendEmpty" class="chart-empty hidden">Belum ada transaksi untuk ditampilkan.</p>
-                    </div>
-
-                    <p class="chart-hint">
-                        <span class="chart-hint-dot"></span>
-                        Klik salah satu batang bulan untuk melihat rincian bulannya.
-                    </p>
-
-                    <div id="trendDetail" class="chart-detail hidden" aria-live="polite"></div>
-                </div>
-            </section>
-
-            <footer class="page-footer">
-                <p>© 2026 Finera</p>
-                <p>Uang rapi, hidup tenang.</p>
-            </footer>
-        </main>
-    </div>
-
-    <!-- Tombol tambah cepat (HP/tablet) -->
-    <button id="fabAdd" type="button" class="fab" aria-label="Tambah transaksi">
-        <svg class="icon icon-lg" aria-hidden="true"><use href="#i-plus"></use></svg>
-    </button>
-
-    <!-- Menu bawah (HP/tablet) -->
-    <nav class="bottom-nav" aria-label="Navigasi utama">
-        <a href="#dashboard" data-nav="dashboard" class="bottom-link active">
-            <span class="nav-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-grid"></use></svg></span>
-            <span>Beranda</span>
-        </a>
-        <a href="#budget" data-nav="budget" class="bottom-link">
-            <span class="nav-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-wallet"></use></svg></span>
-            <span>Anggaran</span>
-        </a>
-        <a href="#goals" data-nav="goals" class="bottom-link">
-            <span class="nav-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-target"></use></svg></span>
-            <span>Target</span>
-        </a>
-        <a href="#transactions" data-nav="transactions" class="bottom-link">
-            <span class="nav-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-swap"></use></svg></span>
-            <span>Transaksi</span>
-        </a>
-        <a href="#analytics" data-nav="analytics" class="bottom-link">
-            <span class="nav-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chart"></use></svg></span>
-            <span>Analisis</span>
-        </a>
-    </nav>
-
-    <!-- Input foto profil (disembunyikan, dipicu dari menu akun) -->
-    <input type="file" id="avatarInput" class="hidden" accept="image/png,image/jpeg,image/webp">
-
-    <!-- Urungkan reset semua data -->
-    <div id="resetAllUndo" class="reset-undo hidden">
-        <div class="message is-warn">
-            <span>Semua data sudah direset.</span>
-            <button id="undoResetAllButton" type="button" class="undo-button">Urungkan</button>
         </div>
-    </div>
+    </header>
 
-    <!-- Dialog ubah password -->
-    <div id="passwordModal" class="modal hidden">
-        <form id="passwordForm" class="modal-card">
-            <div class="modal-head">
-                <h3 class="modal-title">Ubah password</h3>
-                <p class="modal-sub">Gunakan minimal 8 karakter dan jangan pakai password yang mudah ditebak.</p>
+    <main>
+        <section class="home-hero">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="hero-eyebrow"><span class="pulse-dot"></span> Gratis, tanpa kartu kredit</p>
+                    <h1>Catat keuangan harian <em>tanpa ribet.</em></h1>
+                    <p class="hero-sub">
+                        Finera membantumu mencatat pemasukan dan pengeluaran, menyusun anggaran
+                        bulanan, dan mewujudkan target tabungan dalam satu tempat yang rapi.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="regist.html" class="btn btn-primary">Mulai catat sekarang</a>
+                        <a href="login.html" class="btn btn-secondary">Sudah punya akun</a>
+                    </div>
+
+                    <ul class="hero-points">
+                        <li>Saldo dihitung otomatis</li>
+                        <li>Bisa dipakai di HP dan laptop</li>
+                        <li>Data keuanganmu tetap milikmu</li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="mock-card">
+                        <p class="mock-label">Total saldo</p>
+                        <p class="mock-balance">Rp2.450.000</p>
+                        <p class="mock-note">Saldo yang bisa kamu pakai sekarang</p>
+
+                        <div class="mock-stats">
+                            <div>
+                                <span>Pemasukan</span>
+                                <strong class="is-up">+Rp3.200.000</strong>
+                            </div>
+                            <div>
+                                <span>Pengeluaran</span>
+                                <strong class="is-down">-Rp750.000</strong>
+                            </div>
+                        </div>
+
+                        <div class="mock-budget">
+                            <div class="mock-budget-head">
+                                <span>Anggaran bulan ini</span>
+                                <strong>64%</strong>
+                            </div>
+                            <div class="mock-bar"><span style="width: 64%"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fitur" class="section">
+            <div class="section-head">
+                <p class="section-kicker">Fitur</p>
+                <h2>Semua yang kamu butuhkan untuk mencatat uang</h2>
+                <p class="section-sub">Tanpa menu berbelit. Fokus ke kebiasaan kecil yang membuat keuangan lebih tenang.</p>
             </div>
 
-            <div class="field">
-                <label for="oldPassword" class="field-label">Password lama</label>
-                <input id="oldPassword" class="input" type="password" autocomplete="current-password" required>
+            <div class="feature-grid">
+                <article class="feature">
+                    <span class="feature-icon">01</span>
+                    <h3>Catat transaksi cepat</h3>
+                    <p>Simpan pemasukan dan pengeluaran dalam hitungan detik, lengkap dengan kategori dan tanggal.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature-icon">02</span>
+                    <h3>Anggaran bulanan</h3>
+                    <p>Tentukan batas pengeluaran per periode dan lihat sisa anggaran secara langsung.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature-icon">03</span>
+                    <h3>Target tabungan</h3>
+                    <p>Buat target, setor bertahap, dan pantau kemajuannya sampai tercapai.</p>
+                </article>
+                <article class="feature">
+                    <span class="feature-icon">04</span>
+                    <h3>Analisis pengeluaran</h3>
+                    <p>Grafik per kategori dan tren bulanan membantu melihat ke mana uangmu pergi.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="cara-kerja" class="section section-soft">
+            <div class="section-head">
+                <p class="section-kicker">Cara kerja</p>
+                <h2>Mulai dalam tiga langkah</h2>
             </div>
 
-            <div class="field">
-                <label for="newPassword" class="field-label">Password baru</label>
-                <input id="newPassword" class="input" type="password" autocomplete="new-password" minlength="8" required>
+            <ol class="steps">
+                <li>
+                    <span class="step-num">1</span>
+                    <h3>Buat akun</h3>
+                    <p>Cukup nama, email, dan password. Tidak perlu kartu kredit.</p>
+                </li>
+                <li>
+                    <span class="step-num">2</span>
+                    <h3>Catat transaksi</h3>
+                    <p>Masukkan pemasukan dan pengeluaran harian, lalu atur anggaranmu.</p>
+                </li>
+                <li>
+                    <span class="step-num">3</span>
+                    <h3>Pantau hasilnya</h3>
+                    <p>Lihat saldo, sisa anggaran, dan perkembangan target tabungan.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="section-head">
+                <p class="section-kicker">FAQ</p>
+                <h2>Pertanyaan yang sering ditanyakan</h2>
             </div>
 
-            <div class="field">
-                <label for="confirmNewPassword" class="field-label">Ulangi password baru</label>
-                <input id="confirmNewPassword" class="input" type="password" autocomplete="new-password" minlength="8" required>
+            <div class="faq">
+                <details>
+                    <summary>Apakah Finera gratis?</summary>
+                    <p>Ya. Kamu bisa mencatat pemasukan, pengeluaran, anggaran, dan target tabungan tanpa biaya.</p>
+                </details>
+                <details>
+                    <summary>Apakah data keuangan saya aman?</summary>
+                    <p>Password disimpan dalam bentuk hash, sesi login memakai cookie HttpOnly, dan data hanya bisa dibuka oleh akunmu sendiri.</p>
+                </details>
+                <details>
+                    <summary>Bisa dipakai di HP?</summary>
+                    <p>Bisa. Tampilan menyesuaikan layar HP, tablet, dan laptop, jadi kamu bisa mencatat langsung dari browser.</p>
+                </details>
+                <details>
+                    <summary>Apakah perlu install aplikasi?</summary>
+                    <p>Tidak. Finera berjalan di browser. Buka situsnya, daftar, lalu mulai mencatat.</p>
+                </details>
             </div>
+        </section>
 
-            <div id="passwordMessage" class="message stack hidden" role="status" aria-live="polite"></div>
-
-            <div class="modal-actions">
-                <button id="cancelPasswordButton" type="button" class="btn btn-secondary">Batal</button>
-                <button id="savePasswordButton" type="submit" class="btn btn-primary">Simpan</button>
+        <section class="cta-band">
+            <div>
+                <h2>Uang rapi, hidup tenang.</h2>
+                <p>Mulai catat keuanganmu hari ini — gratis dan tanpa ribet.</p>
             </div>
-        </form>
-    </div>
+            <a href="regist.html" class="btn btn-primary">Buat akun gratis</a>
+        </section>
+    </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
-    <script src="js/api.js"></script>
-    <script src="js/ui.js"></script>
-    <script src="js/index.js"></script>
+    <footer class="landing-footer">
+        <div class="footer-inner">
+            <a href="index.html" class="brand">
+                <img class="brand-logo" src="assets/logo-mark.svg" alt="" width="40" height="40">
+                <span class="brand-copy">
+                    <span class="brand-name">Fin<span>era</span></span>
+                    <span class="brand-sub">Keuangan pribadi</span>
+                </span>
+            </a>
+            <p class="footer-note">© 2026 Finera — Uang rapi, hidup tenang.</p>
+            <div class="footer-links">
+                <a href="login.html">Masuk</a>
+                <a href="regist.html">Daftar</a>
+                <a href="#faq">FAQ</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

@@ -11,10 +11,6 @@
     {
       "source": "/api/(.*)",
       "destination": "/api/[...path]"
-    },
-    {
-      "source": "/",
-      "destination": "/landing.html"
     }
   ]
 }

@@ -58,7 +58,7 @@ loginForm.addEventListener("submit", async function (event) {
 
         showLoginMessage("Login berhasil. Mengalihkan...", "success");
 
-        window.location.replace("./index.html");
+        window.location.replace("./app.html");
     } catch (error) {
         showLoginMessage(error.message);
         loginButton.disabled = false;

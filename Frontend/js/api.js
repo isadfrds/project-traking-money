@@ -116,7 +116,7 @@ async function apiRequest(path, options = {}) {
 async function redirectIfLoggedIn() {
     try {
         await apiRequest("/me/", { timeout: 6000 });
-        window.location.replace("index.html");
+        window.location.replace("app.html");
         return true;
     } catch (error) {
         return false;
